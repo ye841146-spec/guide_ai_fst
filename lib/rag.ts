@@ -84,16 +84,13 @@ function bm25(d: IndexedDoc, terms: [string, number][]): number {
   return score;
 }
 
-/**
- * The passages to give the model for this question: the pinned identity card first, then up to `limit`
- * passages ranked by BM25. Passages scoring far below the best one are dropped.
- */
-export function retrieve(query: string, limit = 3): UniversityDoc[] {
+/** Every non-pinned passage with its BM25 score for this query, best first (scores ≤ 0.5 dropped). */
+function rank(query: string): { doc: UniversityDoc; score: number }[] {
   const words = [...new Set(tokenize(query))];
   const terms = words.flatMap(expand);
   const padded = ` ${normalize(query)} `;
 
-  const ranked = index
+  return index
     .filter((d) => !d.doc.pinned)
     .map((d) => {
       let score = bm25(d, terms);
@@ -102,8 +99,49 @@ export function retrieve(query: string, limit = 3): UniversityDoc[] {
     })
     .filter((r) => r.score > 0.5)
     .sort((a, b) => b.score - a.score);
+}
 
+// Domain vocabulary: words from the passages' keywords and titles only, not their body text, so that
+// everyday words of the body ("monde", "compte", "font") do not make any question look relevant.
+// Keywords too general to tell a university question from any other ("combien font 2 + 2", "le prix de l'iPhone").
+const GENERIC = new Set(
+  tokenize("combien nombre prix liste date dates quand où donne faire cas meilleure meilleur كم عدد أفضل افضل متى أين"),
+);
+const domainVocabulary = new Set(
+  universityDocs
+    .flatMap((d) => tokenize([...d.keywords, d.title, d.title_ar].join(" ")))
+    .filter((t) => !GENERIC.has(t) && !/^\d+$/.test(t)),
+);
+const domainList = [...domainVocabulary];
+
+/** The words of the query that belong to the university domain (exact, prefix or same-first-letter typo). */
+export function domainWords(query: string): string[] {
+  return [...new Set(tokenize(query))].filter(
+    (w) =>
+      domainVocabulary.has(w) ||
+      (!GENERIC.has(w) &&
+        !/^\d+$/.test(w) &&
+      domainList.some((t) => {
+        const s = wordScore(w, t);
+          return s === 2 || (s === 1 && t[0] === w[0]);
+        })),
+  );
+}
+
+export interface Retrieval {
+  /** The pinned identity card first, then up to `limit` passages. */
+  docs: UniversityDoc[];
+  /** BM25 score of the best passage. */
+  best: number;
+}
+
+/**
+ * The passages to give the model for this question, ranked by BM25.
+ * Passages scoring far below the best one are dropped.
+ */
+export function retrieve(query: string, limit = 3): Retrieval {
+  const ranked = rank(query);
   const best = ranked[0]?.score ?? 0;
   const picked = ranked.filter((r) => r.score >= best * 0.35).slice(0, limit).map((r) => r.doc);
-  return [...universityDocs.filter((d) => d.pinned), ...picked];
+  return { docs: [...universityDocs.filter((d) => d.pinned), ...picked], best };
 }

@@ -1,6 +1,7 @@
 // Server-side proxy to DeepSeek, with retrieval (RAG) over documents about the University of Nouakchott.
 // The API key stays on the server (.env), never in the browser.
-import { retrieve } from "@/lib/rag";
+import { gate, gateReply } from "@/lib/gate";
+import type { UniversityDoc } from "@/lib/rag";
 import { getEntry, search } from "@/lib/search";
 import type { Lang } from "@/lib/types";
 
@@ -25,10 +26,7 @@ function readHistory(raw: unknown): Turn[] {
     .map((t) => ({ role: t.role, content: String(t.text).trim().slice(0, MAX_HISTORY_TEXT) }));
 }
 
-function buildSystemPrompt(question: string, history: Turn[], lang: Lang): string {
-  // Retrieve with the previous question too, so a short follow-up still finds the right passages.
-  const lastUser = [...history].reverse().find((t) => t.role === "user")?.content ?? "";
-  const docs = retrieve(`${question} ${lastUser}`.trim());
+function buildSystemPrompt(docs: UniversityDoc[], question: string, lang: Lang): string {
   const documents = docs
     .map((d, i) => `[${i + 1}] ${d.title}\n${d.text}\n(Source : ${d.source})`)
     .join("\n\n");
@@ -38,14 +36,17 @@ function buildSystemPrompt(question: string, history: Turn[], lang: Lang): strin
   const appEntry = "entryId" in result ? getEntry(result.entryId) : undefined;
 
   const today = new Date().toISOString().slice(0, 10);
+  const offTopic = gateReply("offtopic", lang);
 
   return [
     "You are the assistant of a lightweight web app for students and future students of the University of Nouakchott (Université de Nouakchott, جامعة نواكشوط) in Mauritania.",
-    `Always answer in ${LANG_NAME[lang]}, whatever the language of the documents.`,
-    "Answer in 2 to 5 short, clear sentences; a short list is fine when the question asks for one. Plain text, no markdown, no emoji.",
+    `Always answer in ${LANG_NAME[lang]}, whatever the language of the documents. Never insert words from another language, except names, acronyms (LMD, FST) and program titles.`,
+    "Be brief: 1 to 3 short sentences, 60 words at most. Answer the exact question first, with no introduction and no repetition of the question.",
+    "Only when the question asks for a list, give at most 6 items on one line, separated by commas, and say how many there are if more. Plain text, no markdown, no emoji.",
     "For anything about the university, rely only on the DOCUMENTS below. Do not invent names, numbers, dates, fees or programs.",
-    "If the documents do not contain the answer, say so plainly and suggest the official site www.univ-nkc.mr or the e-mail info.un@univ-nkc.mr.",
-    `Today is ${today}. When you give figures or deadlines, say which year they are from, and say so when a deadline has already passed.`,
+    "If the documents do not contain the answer, say so in one sentence and point to www.univ-nkc.mr or info.un@univ-nkc.mr.",
+    `If the question is not about the University of Nouakchott, studying there or this app, or makes no sense, reply exactly: "${offTopic}"`,
+    `Today is ${today}. Give the year of figures and deadlines, and say when a deadline has passed.`,
     "Do not mention 'documents', 'sources' or numbers in brackets: answer naturally, as someone who knows the university.",
     "",
     `DOCUMENTS:\n\n${documents}`,
@@ -54,11 +55,6 @@ function buildSystemPrompt(question: string, history: Turn[], lang: Lang): strin
 }
 
 export async function POST(req: Request) {
-  const apiKey = process.env.DEEPSEEK_API_KEY;
-  if (!apiKey) {
-    return Response.json({ error: "DEEPSEEK_API_KEY is not set" }, { status: 503 });
-  }
-
   let question = "";
   let lang: Lang = "fr";
   let history: Turn[] = [];
@@ -74,32 +70,61 @@ export async function POST(req: Request) {
     return Response.json({ error: "Empty question" }, { status: 400 });
   }
 
-  try {
-    const res = await fetch("https://api.deepseek.com/chat/completions", {
-      method: "POST",
-      headers: { "Content-Type": "application/json", Authorization: `Bearer ${apiKey}` },
-      body: JSON.stringify({
-        model: process.env.DEEPSEEK_MODEL || "deepseek-flash",
-        messages: [
-          { role: "system", content: buildSystemPrompt(question, history, lang) },
-          ...history,
-          { role: "user", content: question },
-        ],
-        temperature: 0.2,
-        max_tokens: 500,
-        stream: false,
-      }),
-      signal: AbortSignal.timeout(25_000),
-    });
-
-    if (!res.ok) {
-      return Response.json({ error: `DeepSeek error ${res.status}` }, { status: 502 });
-    }
-    const data = await res.json();
-    const answer: string = data?.choices?.[0]?.message?.content?.trim() ?? "";
-    if (!answer) return Response.json({ error: "Empty answer" }, { status: 502 });
-    return Response.json({ answer });
-  } catch {
-    return Response.json({ error: "DeepSeek unreachable" }, { status: 504 });
+  // Fast path: nonsense, small talk and off-topic questions are answered at once, with no API call.
+  const lastUser = [...history].reverse().find((t) => t.role === "user")?.content ?? "";
+  const decision = gate(question, lang, lastUser);
+  if (decision.kind !== "rag") {
+    return Response.json({ answer: decision.answer, kind: decision.kind });
   }
+
+  const apiKey = process.env.DEEPSEEK_API_KEY;
+  if (!apiKey) {
+    return Response.json({ error: "DEEPSEEK_API_KEY is not set" }, { status: 503 });
+  }
+
+  const body = JSON.stringify({
+    model: process.env.DEEPSEEK_MODEL || "deepseek-flash",
+    messages: [
+      { role: "system", content: buildSystemPrompt(decision.retrieval.docs, question, lang) },
+      ...history,
+      { role: "user", content: question },
+    ],
+    temperature: 0.2,
+    // Room for Arabic, which takes more tokens per word; the prompt keeps answers to about 60 words.
+    max_tokens: 400,
+    stream: false,
+  });
+
+  // One retry: a single failed call (network hiccup, 5xx, empty answer) should not reach the user.
+  for (let attempt = 1; attempt <= 2; attempt++) {
+    try {
+      const res = await fetch("https://api.deepseek.com/chat/completions", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Authorization: `Bearer ${apiKey}` },
+        body,
+        signal: AbortSignal.timeout(20_000),
+      });
+      if (!res.ok) {
+        if (res.status < 500 && res.status !== 429) {
+          return Response.json({ error: `DeepSeek error ${res.status}` }, { status: 502 });
+        }
+        continue;
+      }
+      const data = await res.json();
+      const choice = data?.choices?.[0];
+      let answer: string = choice?.message?.content?.trim() ?? "";
+      // Cut off by the token limit: drop the unfinished last sentence rather than show half of it.
+      if (choice?.finish_reason === "length") answer = lastFullSentences(answer);
+      if (answer) return Response.json({ answer, kind: "rag" });
+    } catch {
+      // Timeout or network error: try once more.
+    }
+  }
+  return Response.json({ error: "DeepSeek unreachable" }, { status: 504 });
+}
+
+/** The text up to its last complete sentence (French or Arabic punctuation). */
+function lastFullSentences(text: string): string {
+  const end = Math.max(...[".", "!", "?", "؟", "。"].map((p) => text.lastIndexOf(p)));
+  return end > 0 ? text.slice(0, end + 1).trim() : text;
 }
