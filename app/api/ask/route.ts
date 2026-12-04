@@ -10,6 +10,7 @@ const LANG_NAME: Record<Lang, string> = {
   fr: "French",
   ar: "Modern Standard Arabic",
   hassaniya: "Hassaniya Arabic (Mauritanian dialect), written in Arabic script",
+  en: "English",
 };
 
 const MAX_QUESTION_LENGTH = 500;
@@ -63,7 +64,7 @@ export async function POST(req: Request) {
   try {
     const body = await req.json();
     question = String(body.question ?? "").trim().slice(0, MAX_QUESTION_LENGTH);
-    if (body.lang === "ar" || body.lang === "hassaniya") lang = body.lang;
+    if (body.lang === "ar" || body.lang === "hassaniya" || body.lang === "en") lang = body.lang;
     history = readHistory(body.history);
   } catch {
     return Response.json({ error: "Invalid JSON" }, { status: 400 });

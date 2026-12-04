@@ -9,7 +9,7 @@
 // it does not know and points to the university. The whole engine and its data load once (about 40 KB
 // compressed) and are kept by the service worker.
 import { gate, gateReply } from "./gate";
-import { domainWords, type UniversityDoc } from "./rag";
+import { domainWords, universityDocs, type UniversityDoc } from "./rag";
 import { answerText, detectLanguage, getEntry, normalize, search, tokenize, wordScore } from "./search";
 import { toSources } from "./sources";
 import type { Lang, Source } from "./types";
@@ -88,7 +88,8 @@ function unitsOf(text: string): Unit[] {
 const NUMBER =
   /\d|\b(deux|trois|quatre|cinq|six|sept|huit|neuf|dix|two|three|four|five|seven|eight|nine|ten)\b|(^|\s)(اثن|ثلاث|اربع|أربع|خمس|ست|سبع|ثمان|تسع|عشر)/i;
 // A name after "Doyen :", "Président :", or a title "(د." / "Pr": what a "qui" question wants.
-const NAME = /[:：]\s*(Pr\s|Dr\s)?\p{Lu}|\(د\.|\bPr\.?\s\p{Lu}/u;
+// "Mohamed", not an acronym ("par faculté : FLSH 14").
+const NAME = /[:：]\s*(Pr\s|Dr\s)?\p{Lu}\p{Ll}|\(د\.|\bPr\.?\s\p{Lu}/u;
 
 function makeUnit(text: string, order: number): Unit {
   return { text: endWith(text), tokens: tokenize(text), order, hasDigit: NUMBER.test(text), hasName: NAME.test(text) };
@@ -109,42 +110,119 @@ function units(doc: UniversityDoc, key: TextKey): Unit[] {
 // ---------- Scoring ----------
 
 const NUMBER_QUESTION = /\b(combien|nombre|how many|how much|kam)\b|كم|عدد|قداش|شحال/;
-const DATE_QUESTION = /\b(quand|date|dates|when|deadline|delai)\b|متى|تاريخ|امتى|وقتاش|اوقات/;
+const DATE_QUESTION = /\b(quand|date|dates|when|deadline|delai|limite)\b|متى|تاريخ|امتى|وقتاش|اوقات|اجل|موعد/;
 const DURATION_QUESTION = /combien de temps|\bduree\b|\bdure(nt)?\b|how long|\byears?\b|كم سنه|مده|كم عام|اشحال من عام/;
 const DURATION = /\b(ans?|annees?|semestres?|mois|years?|months?)\b|سنو|سنتان|سنه|اعوام|عام|اشهر|شهر/;
 const WHO_QUESTION = /\b(qui|who)\b|من هو|من هي|شكون|منهو|منهي/;
+// "Qui peut avoir une bourse ?", "شكون يستافد": who is eligible, not a person's name.
+const ELIGIBILITY = /\b(peut|peuvent|droit|can|eligible)\b|يستفيد|يستافد|يحق|يمكن|يقدر/;
+const HOW_QUESTION = /\b(comment|how)\b|كيف|كيفاش|كيفه/;
 
-/** 1 = same word, 0.7 = one starts the other, 0.6 = same French/English root ("inscrire" / "inscription"), 0.5 = typo. */
+/** 1 = same word, 0.8 = same French/English root ("inscrire" / "inscription"), 0.7 = one starts the other, 0.5 = typo. */
 function match(q: string, t: string): number {
+  const id = `${q} ${t}`;
+  let m = matchCache.get(id);
+  if (m === undefined) {
+    if (matchCache.size > 100_000) matchCache.clear();
+    m = computeMatch(q, t);
+    matchCache.set(id, m);
+  }
+  return m;
+}
+
+/** wordScore(q, t) >= 2 without the edit distance: same word, or one starts the other (4 letters or more). */
+const sameOrPrefix = (q: string, t: string) =>
+  q === t || (q.length >= 4 && t.length >= 4 && (t.startsWith(q) || q.startsWith(t)));
+
+// The same word pairs come back from question to question: their (edit-distance) score is kept.
+const matchCache = new Map<string, number>();
+
+function computeMatch(q: string, t: string): number {
   const s = wordScore(q, t);
   if (s === 3) return 1;
   if (s === 2) return 0.7;
-  if (q.length >= 6 && t.length >= 6 && /^[a-z]{6}/.test(q) && q.slice(0, 6) === t.slice(0, 6)) return 0.6;
+  if (q.length >= 6 && t.length >= 6 && /^[a-z]{6}/.test(q) && q.slice(0, 6) === t.slice(0, 6)) return 0.8;
   return s === 1 && t[0] === q[0] ? 0.5 : 0;
 }
 
-/** How well a unit answers the query words: matched words weighted by rarity. */
-function scoreUnit(unit: Unit, query: string[], weight: Map<string, number>): number {
+/** Share of a word's weight given to a sentence that does not say it, when its passage is about it. */
+const TOPIC_CREDIT = 0.5;
+
+/**
+ * How well a unit answers the query words: matched words weighted by rarity. A word of the passage's title or
+ * keywords counts in part for each of its sentences: in the FEG passage, "Licences professionnelles : …" is
+ * about the FEG without naming it.
+ */
+function scoreUnit(unit: Unit, topic: Map<string, number>, query: string[], weight: Map<string, number>): number {
   let score = 0;
+  let found = 0;
   for (const q of query) {
     let best = 0;
     for (const t of unit.tokens) {
       best = Math.max(best, match(q, t));
       if (best === 1) break;
     }
+    // Said in the sentence: found; only in the passage's title or keywords (or as a typo): half found.
+    found += best > TOPIC_CREDIT ? 1 : best > 0 || topic.get(q) ? 0.5 : 0;
+    best = Math.max(best, topic.get(q) ?? 0);
     score += best * (weight.get(q) ?? 1);
   }
-  return score;
+  // A sentence that answers every part of the question beats one that answers a part of it better.
+  return score * (query.length ? found / query.length : 1);
 }
 
-/** Rarer query words weigh more: a word found in few units of the candidate passages is a better clue. */
-function queryWeights(query: string[], all: Unit[]): Map<string, number> {
+// Every unit of every passage, per language, to weigh query words against the whole corpus.
+const corpusCache = new Map<TextKey, Unit[]>();
+function corpus(key: TextKey): Unit[] {
+  let list = corpusCache.get(key);
+  if (!list) {
+    list = universityDocs.flatMap((doc) => units(doc, key));
+    corpusCache.set(key, list);
+  }
+  return list;
+}
+
+/**
+ * Rarer query words weigh more: a word found in few sentences of the whole corpus ("chinois", "FEG") is a
+ * better clue than one found everywhere ("université", "étudiants").
+ */
+const weightCache = new Map<string, number>();
+function queryWeights(query: string[], key: TextKey): Map<string, number> {
   const weights = new Map<string, number>();
   for (const q of query) {
-    const n = all.filter((u) => u.tokens.some((t) => wordScore(q, t) >= 2)).length;
-    weights.set(q, Math.log(1 + (all.length + 1) / (n + 0.5)));
+    const id = `${key}:${q}`;
+    let w = weightCache.get(id);
+    if (w === undefined) {
+      const all = corpus(key);
+      const n = all.filter((u) => u.tokens.some((t) => sameOrPrefix(q, t))).length;
+      w = Math.log(1 + (all.length + 1) / (n + 0.5));
+      weightCache.set(id, w);
+    }
+    weights.set(q, w);
   }
   return weights;
+}
+
+// The words of each passage's titles and keywords: what all of its sentences are about.
+const topicCache = new Map<string, string[]>();
+function topicOf(doc: UniversityDoc): string[] {
+  let words = topicCache.get(doc.id);
+  if (!words) {
+    words = [...new Set(tokenize([...doc.keywords, ...doc.keywords_en, doc.title, doc.title_ar, doc.title_en].join(" ")))];
+    topicCache.set(doc.id, words);
+  }
+  return words;
+}
+
+/** For each query word, the credit a passage's sentences get from its title and keywords. */
+function topicCredit(doc: UniversityDoc, query: string[]): Map<string, number> {
+  const words = topicOf(doc);
+  return new Map(query.map((q) => [q, TOPIC_CREDIT * Math.max(0, ...words.map((t) => match(q, t)))]));
+}
+
+/** "29 600 étudiants", "cinq facultés", "خمس كليات": a number right before one of the question's words answers "combien". */
+function countsQueryWord(unit: Unit, query: string[]): boolean {
+  return unit.tokens.some((t, i) => i > 0 && NUMBER.test(unit.tokens[i - 1]) && query.some((q) => match(q, t) >= 0.7));
 }
 
 // Every word of each passage (keywords, titles, the three texts), for the confidence check.
@@ -166,11 +244,14 @@ const FILLER = new Set(
       "combien nombre quand liste prix date celui celle ceux ont avoir compte temps durent dure " +
       "number when list price long " +
       "apprendre etudier know need want find help after before exactly possible learn study " +
-      "كم عدد متى قائمه سعر يمكن ممكن اعرف اريد بعد قبل بالضبط نعرف نبغي تبغي نقدر يقدر شوف نشوف تشوف متاع متاعي متاعك عندي نقرا يقرا تقرا",
+      "propose proposer proposent offre offrent existe meilleur meilleure best احسن افضل يستافد يستفيد كم عدد متى قائمه سعر يمكن ممكن اعرف اريد بعد قبل بالضبط نعرف نبغي تبغي نقدر يقدر شوف نشوف تشوف متاع متاعي متاعك عندي نقرا يقرا تقرا دراسه ندرس يدرس تدرس كاين كاينه كاينين يوجد توجد هناك",
   ),
 );
 
 const near = (q: string, t: string) => match(q, t) > 0;
+
+// Every passage is about the university, even when it does not say the word.
+const UNIVERSITY = new Set(tokenize("université university جامعة"));
 
 /** More than half of the question's topic words (3 letters or more) appear in one of the passages. */
 function covers(docs: UniversityDoc[], query: string[]): boolean {
@@ -180,8 +261,28 @@ function covers(docs: UniversityDoc[], query: string[]): boolean {
   // One word of two is not enough, two of three is.
   return docs.some((doc) => {
     const vocab = vocabulary(doc);
-    return words.filter((q) => vocab.some((t) => near(q, t))).length / words.length > 0.5;
+    return words.filter((q) => UNIVERSITY.has(q) || vocab.some((t) => near(q, t))).length / words.length > 0.5;
   });
+}
+
+// Every word of the corpus, to spot names it never mentions.
+let corpusWords: string[] | null = null;
+
+/**
+ * A name the documents never mention ("l'université de Dakar", "Harvard") means the question is about something
+ * else, even when its other words ("s'inscrire", "université") are ours. Names are capitalized Latin words that
+ * do not start the question.
+ */
+function unknownName(question: string): boolean {
+  const names = question
+    .split(/[\s,;:!?¿.()«»"]+/)
+    .slice(1)
+    .filter((w) => /^\p{Lu}[\p{Ll}]{2,}$/u.test(w))
+    .flatMap((w) => tokenize(w));
+  if (names.length === 0) return false;
+  corpusWords ??= [...new Set(universityDocs.flatMap(vocabulary))];
+  const words: string[] = corpusWords;
+  return names.some((n) => !words.some((t) => near(n, t)));
 }
 
 // ---------- Answer ----------
@@ -219,7 +320,7 @@ export function answerLocally(question: string, lang: Lang, previousQuestion = "
   const top = ranked[0] ?? docs[0];
   // Confidence: the question's own words must be found in that passage, or the question is out of its scope
   // ("le président de la France", "l'écran de mon téléphone") and it is better to say so.
-  if (!covers(ranked.length ? ranked.slice(0, 2) : docs, query)) return unknown(lang);
+  if (!covers(ranked.length ? ranked.slice(0, 2) : docs, query) || unknownName(question)) return unknown(lang);
 
   // Passage prior from the retrieval's own scores: a passage almost as relevant as the best one keeps almost
   // the same chances; the identity card (always there) a little less.
@@ -230,7 +331,8 @@ export function answerLocally(question: string, lang: Lang, previousQuestion = "
   const asked = normalize(followUp ? `${question} ${previousQuestion}` : question);
   const wantsNumber = NUMBER_QUESTION.test(asked);
   const wantsDate = DATE_QUESTION.test(asked);
-  const wantsName = WHO_QUESTION.test(asked);
+  const wantsName = WHO_QUESTION.test(asked) && !ELIGIBILITY.test(asked);
+  const wantsSteps = HOW_QUESTION.test(asked);
   const wantsDuration = DURATION_QUESTION.test(asked);
 
   const candidates = docs.flatMap((doc) => {
@@ -239,14 +341,32 @@ export function answerLocally(question: string, lang: Lang, previousQuestion = "
     const aligned = asked.length === shown.length;
     return asked.map((unit, i) => ({ doc, unit, shown: aligned ? shown[i] : unit }));
   });
-  const weights = queryWeights(query, candidates.map((c) => c.unit));
+  // Everyday words ("fais", "يمكن") say nothing about which sentence answers: only the topic words are scored.
+  const topicWords = query.filter((q) => !FILLER.has(q));
+  let scoredWords = topicWords.length ? topicWords : query;
+  // "Combien d'années ?": the duration is already the intent; "عام" would also match "الأمين العام" (secretary general).
+  if (wantsDuration) {
+    const rest = scoredWords.filter((q) => !DURATION.test(q));
+    if (rest.length) scoredWords = rest;
+  }
+  const weights = queryWeights(scoredWords, questionKey);
+  // In a follow-up ("Et celui de la FEG ?"), the words it repeats from the previous question count half.
+  if (followUp) {
+    const own = new Set(tokenize(question));
+    for (const [q, w] of weights) if (!own.has(q)) weights.set(q, w / 2);
+  }
 
+  const credit = new Map(docs.map((doc) => [doc, topicCredit(doc, scoredWords)]));
   const scored = candidates
     .map((c) => {
       // Earlier sentences state the essentials: a slight preference for them breaks ties.
-      let score = scoreUnit(c.unit, query, weights) * prior(c.doc) * (1 - Math.min(c.unit.order, 10) * 0.015);
+      let score =
+        scoreUnit(c.unit, credit.get(c.doc)!, scoredWords, weights) * prior(c.doc) * (1 - Math.min(c.unit.order, 10) * 0.015);
       if ((wantsNumber || wantsDate) && c.unit.hasDigit) score *= 1.5;
+      if (wantsNumber && countsQueryWord(c.unit, scoredWords)) score *= 1.5;
       if (wantsName && c.unit.hasName) score *= 2;
+      // "Comment s'inscrire ?": the first sentence of the best passage states the procedure.
+      if (wantsSteps && c.doc === top && c.unit.order === 0) score *= 1.5;
       if (wantsDuration && DURATION.test(normalize(c.unit.text))) score *= 1.5;
       return { ...c, score };
     })
@@ -259,7 +379,7 @@ export function answerLocally(question: string, lang: Lang, previousQuestion = "
   // A second unit when it is nearly as good, from the same passage, and the answer stays short.
   const picked = [best];
   const second = scored.find(
-    (c) => c !== best && c.doc === best.doc && c.score >= best.score * 0.6 && c.unit.text !== best.unit.text,
+    (c) => c !== best && c.doc === best.doc && c.score >= best.score * 0.55 && c.unit.text !== best.unit.text,
   );
   if (second && wordCount(best.shown.text) + wordCount(second.shown.text) <= 60) picked.push(second);
   picked.sort((a, b) => a.unit.order - b.unit.order);
