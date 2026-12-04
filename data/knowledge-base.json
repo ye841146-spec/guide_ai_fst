@@ -1,0 +1,151 @@
+[
+  {
+    "id": 1,
+    "category": "general",
+    "popular": true,
+    "question": "Bonjour, comment ça va ?",
+    "question_ar": "مرحبا، كيف حالك؟",
+    "question_hassaniya": "اشحالك؟",
+    "keywords": ["bonjour", "salut", "bonsoir", "slt", "bjr", "salam", "hello", "coucou", "السلام", "سلام", "مرحبا", "اهلا", "اشحالك", "لاباس", "صباح"],
+    "answer_fr": "Bonjour, je vais bien, merci. Je suis un assistant qui fonctionne sans internet. Posez-moi votre question.",
+    "answer_ar": "أهلاً، أنا بخير، شكراً. أنا مساعد يعمل بدون إنترنت. اطرح سؤالك.",
+    "answer_hassaniya": "السلام عليكم، لاباس، الحمد لله. آن مساعد يخدم بلا انترنت. سولني عن اللي تبغي."
+  },
+  {
+    "id": 2,
+    "category": "general",
+    "popular": true,
+    "question": "Qui es-tu et que sais-tu faire ?",
+    "question_ar": "من أنت وماذا تستطيع أن تفعل؟",
+    "question_hassaniya": "منهو انت وشنهو تعرف تعدل؟",
+    "keywords": ["qui", "toi", "assistant", "role", "capable", "aide", "aider", "fonction", "من انت", "مساعد", "تستطيع", "تفعل", "منهو", "تعدل", "تعرف"],
+    "answer_fr": "Je suis un assistant léger qui répond à vos questions à partir d'une base de connaissances stockée sur votre appareil. Je fonctionne en français, en arabe et en hassaniya, même sans connexion.",
+    "answer_ar": "أنا مساعد خفيف يجيب على أسئلتك من قاعدة معارف مخزنة على جهازك. أعمل بالفرنسية والعربية والحسانية، حتى بدون اتصال.",
+    "answer_hassaniya": "آن مساعد خفيف نجاوبك من معلومات محطوطة فتلفونك. نتكلم بالفرنسية والعربية والحسانية، حتى إلى ما كان انترنت."
+  },
+  {
+    "id": 3,
+    "category": "app",
+    "popular": true,
+    "question": "Est-ce que l'application marche sans internet ?",
+    "question_ar": "هل يعمل التطبيق بدون إنترنت؟",
+    "question_hassaniya": "التطبيق يخدم بلا انترنت؟",
+    "keywords": ["internet", "hors ligne", "hors-ligne", "offline", "connexion", "reseau", "wifi", "anternet", "انترنت", "إنترنت", "شبكة", "اتصال", "بدون", "بلا", "كونكسيون"],
+    "answer_fr": "Oui. Toutes les réponses sont stockées sur votre appareil. Sans internet, l'assistant fonctionne entièrement. La connexion n'est jamais obligatoire.",
+    "answer_ar": "نعم. كل الإجابات مخزنة على جهازك. بدون إنترنت يعمل المساعد بالكامل. الاتصال ليس ضرورياً أبداً.",
+    "answer_hassaniya": "ايه. ڭاع الأجوبة محطوطة فتلفونك. بلا انترنت المساعد يخدم مزيان. الانترنت ماهو لازم."
+  },
+  {
+    "id": 4,
+    "category": "app",
+    "popular": true,
+    "question": "Mes données sont-elles envoyées à un serveur ?",
+    "question_ar": "هل تُرسل بياناتي إلى خادم؟",
+    "question_hassaniya": "معلوماتي يرسلوهم لشي سيرفير؟",
+    "keywords": ["donnees", "donnee", "prive", "vie privee", "confidentialite", "serveur", "securite", "envoye", "بيانات", "بياناتي", "خصوصية", "خادم", "سيرفير", "امان", "معلوماتي"],
+    "answer_fr": "Les questions auxquelles la base locale répond restent sur votre appareil. Seulement si la base locale ne trouve rien et que vous êtes en ligne, la question est envoyée à DeepSeek pour obtenir une réponse. L'historique reste sur votre appareil ; si vous vous connectez à un compte (facultatif), il est aussi sauvegardé dans ce compte, visible par vous seul. Vous pouvez tout effacer depuis le panneau Historique.",
+    "answer_ar": "الأسئلة التي تجيب عنها القاعدة المحلية تبقى على جهازك. فقط إذا لم تجد القاعدة المحلية شيئاً وكنت متصلاً، يُرسل السؤال إلى DeepSeek للحصول على إجابة. السجل يبقى على جهازك، وإذا سجّلت الدخول إلى حساب (اختياري) يُحفظ أيضاً في حسابك ولا يراه غيرك. يمكنك مسح كل شيء من لوحة السجل.",
+    "answer_hassaniya": "الأسئلة اللي تجاوب عليها المعلومات اللي فالتلفون تبگى عندك. غير إلى ما لگات شي وانت متصل، السؤال يمشي لـ DeepSeek باش يجيب جواب. السجل يبگى فتلفونك، وإلى دخلت لحساب (ماهو لازم) يتحفظ حتى فحسابك وحد ما يشوفو غيرك. تگد تمسح ڭاع شي من السجل."
+  },
+  {
+    "id": 5,
+    "category": "app",
+    "question": "Comment effacer mes données ?",
+    "question_ar": "كيف أمسح بياناتي؟",
+    "question_hassaniya": "كيفاش نمسح معلوماتي؟",
+    "keywords": ["effacer", "supprimer", "vider", "nettoyer", "historique", "reset", "efacer", "suprimer", "مسح", "امسح", "حذف", "احذف", "نمسح", "السجل", "المحادثة"],
+    "answer_fr": "Appuyez sur « Nouvelle discussion » : la conversation enregistrée sur votre appareil est effacée immédiatement.",
+    "answer_ar": "اضغط على «محادثة جديدة»: تُمسح المحادثة المحفوظة على جهازك فوراً.",
+    "answer_hassaniya": "اضغط على «محادثة جديدة»: المحادثة اللي فتلفونك تنمسح ذيك الساعة."
+  },
+  {
+    "id": 6,
+    "category": "app",
+    "popular": true,
+    "question": "Quelles langues parles-tu ?",
+    "question_ar": "ما هي اللغات التي تتكلمها؟",
+    "question_hassaniya": "شنهي اللغات اللي تتكلم؟",
+    "keywords": ["langue", "langues", "francais", "arabe", "hassaniya", "hassania", "traduction", "parler", "لغة", "اللغات", "عربية", "فرنسية", "حسانية", "الحسانية", "تتكلم"],
+    "answer_fr": "Je parle français, arabe et hassaniya. Je détecte la langue de votre question automatiquement, ou vous pouvez la choisir en haut de l'écran.",
+    "answer_ar": "أتكلم الفرنسية والعربية والحسانية. أكتشف لغة سؤالك تلقائياً، أو يمكنك اختيارها في أعلى الشاشة.",
+    "answer_hassaniya": "نتكلم الفرنسية والعربية والحسانية. نعرف لغة سؤالك وحدي، ولا تختارها انت من فوگ."
+  },
+  {
+    "id": 7,
+    "category": "app",
+    "question": "Comment utiliser le micro ?",
+    "question_ar": "كيف أستعمل الميكروفون؟",
+    "question_hassaniya": "كيفاش نستعمل الميكرو؟",
+    "keywords": ["micro", "voix", "vocal", "parler", "dicter", "audio", "microphone", "oral", "صوت", "ميكروفون", "ميكرو", "الصوت", "اتكلم", "نتكلم", "تسجيل"],
+    "answer_fr": "Appuyez sur le bouton micro à côté du champ de texte, parlez, puis envoyez. La dictée dépend de votre navigateur (Chrome ou Edge conseillés).",
+    "answer_ar": "اضغط على زر الميكروفون بجانب خانة الكتابة، تكلم، ثم أرسل. الإملاء الصوتي يعتمد على متصفحك (يُنصح بكروم أو إيدج).",
+    "answer_hassaniya": "اضغط على زر الميكرو اللي حذا خانة الكتيبة، تكلم وارسل. هاذ الشي يتعلق بالمتصفح (كروم ولا إيدج أحسن)."
+  },
+  {
+    "id": 8,
+    "category": "app",
+    "question": "Comment poser une bonne question ?",
+    "question_ar": "كيف أطرح سؤالاً جيداً؟",
+    "question_hassaniya": "كيفاش نسول سؤال زين؟",
+    "keywords": ["utiliser", "mode d'emploi", "aide", "help", "poser", "question", "marche", "fonctionne", "استعمال", "مساعدة", "سؤال", "اسال", "نسول", "طريقة", "كيفاش"],
+    "answer_fr": "Écrivez une question courte avec les mots importants, par exemple « horaires inscription ». Vous pouvez aussi choisir une des questions fréquentes.",
+    "answer_ar": "اكتب سؤالاً قصيراً بالكلمات المهمة، مثلاً «مواعيد التسجيل». يمكنك أيضاً اختيار أحد الأسئلة الشائعة.",
+    "answer_hassaniya": "اكتب سؤال قصير بالكلمات المهمة، كيف «وقت التسجيل». ولا اختار واحد من الأسئلة اللي ظاهرين."
+  },
+  {
+    "id": 9,
+    "category": "frugal",
+    "popular": true,
+    "question": "C'est quoi une IA frugale ?",
+    "question_ar": "ما هو الذكاء الاصطناعي المقتصد؟",
+    "question_hassaniya": "شنهو الذكاء الاصطناعي المقتصد؟",
+    "keywords": ["ia", "intelligence", "artificielle", "frugale", "frugal", "sobre", "sobriete", "leger", "ذكاء", "اصطناعي", "مقتصد", "خفيف", "الذكاء", "ia frugale"],
+    "answer_fr": "Une IA frugale rend un service utile avec très peu de ressources : peu de mémoire, peu d'énergie et peu ou pas de réseau. Ici, pas de gros modèle : une recherche locale rapide dans une base de connaissances.",
+    "answer_ar": "الذكاء الاصطناعي المقتصد يقدم خدمة مفيدة بموارد قليلة جداً: ذاكرة وطاقة قليلة وشبكة قليلة أو منعدمة. هنا لا يوجد نموذج ضخم، بل بحث محلي سريع في قاعدة معارف.",
+    "answer_hassaniya": "الذكاء الاصطناعي المقتصد يعطي خدمة نافعة بشوية من الموارد: ذاكرة شوية وطاقة شوية وانترنت شوية ولا ماهو كاين. هون ما كان نموذج كبير، يغير بحث سريع فالمعلومات اللي فالتلفون."
+  },
+  {
+    "id": 10,
+    "category": "frugal",
+    "question": "Pourquoi l'application est-elle si légère ?",
+    "question_ar": "لماذا التطبيق خفيف جداً؟",
+    "question_hassaniya": "اعلاش التطبيق خفيف؟",
+    "keywords": ["leger", "legere", "taille", "poids", "rapide", "memoire", "batterie", "performance", "خفيف", "حجم", "سريع", "ذاكرة", "بطارية", "اعلاش", "ميغا"],
+    "answer_fr": "L'application ne charge ni images lourdes ni modèle d'IA. Elle répond en quelques millisecondes et fonctionne sur un téléphone d'entrée de gamme.",
+    "answer_ar": "التطبيق لا يحمّل صوراً ثقيلة ولا نموذج ذكاء اصطناعي. يجيب في أجزاء من الثانية ويعمل على الهواتف البسيطة.",
+    "answer_hassaniya": "التطبيق ما فيه تصاور ثقال ولا نموذج كبير. يجاوب فرمشة عين ويخدم حتى فالتلفون البسيط."
+  },
+  {
+    "id": 11,
+    "category": "frugal",
+    "question": "Comment l'assistant trouve-t-il les réponses ?",
+    "question_ar": "كيف يجد المساعد الإجابات؟",
+    "question_hassaniya": "كيفاش المساعد يلگى الأجوبة؟",
+    "keywords": ["trouve", "recherche", "chercher", "algorithme", "mots-cles", "comprend", "fonctionnement", "repond", "بحث", "يجد", "يلقى", "كلمات", "خوارزمية", "يفهم", "يجاوب"],
+    "answer_fr": "Je compare les mots de votre question aux mots-clés de chaque réponse, en tolérant les fautes de frappe et les accents. La réponse avec le meilleur score est affichée, avec sa source.",
+    "answer_ar": "أقارن كلمات سؤالك بالكلمات المفتاحية لكل إجابة، مع التسامح في الأخطاء الإملائية. تُعرض الإجابة ذات أعلى نقاط مع مصدرها.",
+    "answer_hassaniya": "نقارن كلمات سؤالك مع الكلمات المفتاحية متاع كل جواب، حتى إلى كان فيه غلط فالكتيبة. الجواب اللي عندو أكثر نقاط هو اللي يظهر مع مصدرو."
+  },
+  {
+    "id": 12,
+    "category": "general",
+    "question": "Merci !",
+    "question_ar": "شكراً!",
+    "question_hassaniya": "يكثر خيرك!",
+    "keywords": ["merci", "mrc", "remercie", "super", "genial", "parfait", "شكرا", "شكراً", "يكثر خيرك", "خيرك", "مشكور", "بارك", "وخيرت", "thanks"],
+    "answer_fr": "Avec plaisir. N'hésitez pas si vous avez une autre question.",
+    "answer_ar": "بكل سرور. لا تتردد إذا كان لديك سؤال آخر.",
+    "answer_hassaniya": "مرحبا بيك. إلى عندك سؤال آخر سولني."
+  },
+  {
+    "id": 13,
+    "category": "general",
+    "question": "Au revoir",
+    "question_ar": "مع السلامة",
+    "question_hassaniya": "بالسلامة",
+    "keywords": ["revoir", "bye", "ciao", "a plus", "bonne nuit", "adieu", "مع السلامة", "السلامة", "وداعا", "بالسلامة", "تصبح", "الى اللقاء"],
+    "answer_fr": "Au revoir. Je reste disponible, même hors ligne.",
+    "answer_ar": "مع السلامة. أنا متاح دائماً، حتى بدون إنترنت.",
+    "answer_hassaniya": "بالسلامة. آن هون ديما، حتى بلا انترنت."
+  }
+]

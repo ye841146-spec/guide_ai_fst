@@ -1,0 +1,109 @@
+// Retrieval for DeepSeek (RAG): finds the passages about the University of Nouakchott that best match a question.
+// BM25 ranking over data/university.json, with the same normalization as the local search
+// (accents, Arabic letter variants, Hassaniya letters, "al-" prefixes) and tolerance for typos.
+// Runs on the server in well under a millisecond: 20 short passages, no embeddings, no extra API call.
+import docsData from "@/data/university.json";
+import { normalize, tokenize, wordScore } from "./search";
+
+export interface UniversityDoc {
+  id: string;
+  /** Always sent to the model: the short identity card of the university. */
+  pinned?: boolean;
+  title: string;
+  title_ar: string;
+  keywords: string[];
+  text: string;
+  source: string;
+}
+
+export const universityDocs = docsData as UniversityDoc[];
+
+// Field weights: a word in the keywords or titles says more about a passage than one in its body.
+const WEIGHT = { keywords: 3, title: 2, text: 1 };
+const K1 = 1.2;
+const B = 0.75;
+
+interface IndexedDoc {
+  doc: UniversityDoc;
+  tf: Map<string, number>;
+  length: number;
+  phrases: string[];
+}
+
+function addTokens(tf: Map<string, number>, text: string, weight: number): number {
+  const tokens = tokenize(text);
+  for (const t of tokens) tf.set(t, (tf.get(t) ?? 0) + weight);
+  return tokens.length * weight;
+}
+
+const index: IndexedDoc[] = universityDocs.map((doc) => {
+  const tf = new Map<string, number>();
+  let length = 0;
+  length += addTokens(tf, doc.keywords.join(" "), WEIGHT.keywords);
+  length += addTokens(tf, `${doc.title} ${doc.title_ar}`, WEIGHT.title);
+  length += addTokens(tf, doc.text, WEIGHT.text);
+  const phrases = doc.keywords.map(normalize).filter((k) => k.includes(" "));
+  return { doc, tf, length, phrases };
+});
+
+const avgLength = index.reduce((n, d) => n + d.length, 0) / (index.length || 1);
+
+// Document frequency of each term, for IDF.
+const df = new Map<string, number>();
+for (const d of index) for (const term of d.tf.keys()) df.set(term, (df.get(term) ?? 0) + 1);
+const vocabulary = [...df.keys()];
+
+function idf(term: string): number {
+  const n = df.get(term) ?? 0;
+  return Math.log(1 + (index.length - n + 0.5) / (n + 0.5));
+}
+
+/**
+ * Corpus terms a query word matches: exact (1), prefix (0.7) or typo (0.5).
+ * A typo must keep the first letter, so "bonjour" does not match "concours", nor "veux" "deux".
+ */
+function expand(word: string): [string, number][] {
+  if (df.has(word)) return [[word, 1]];
+  const out: [string, number][] = [];
+  for (const term of vocabulary) {
+    const s = wordScore(word, term);
+    if (s === 2) out.push([term, 0.7]);
+    else if (s === 1 && term[0] === word[0]) out.push([term, 0.5]);
+  }
+  return out;
+}
+
+function bm25(d: IndexedDoc, terms: [string, number][]): number {
+  let score = 0;
+  for (const [term, factor] of terms) {
+    const tf = d.tf.get(term);
+    if (!tf) continue;
+    const norm = tf * (K1 + 1) / (tf + K1 * (1 - B + (B * d.length) / avgLength));
+    score += factor * idf(term) * norm;
+  }
+  return score;
+}
+
+/**
+ * The passages to give the model for this question: the pinned identity card first, then up to `limit`
+ * passages ranked by BM25. Passages scoring far below the best one are dropped.
+ */
+export function retrieve(query: string, limit = 3): UniversityDoc[] {
+  const words = [...new Set(tokenize(query))];
+  const terms = words.flatMap(expand);
+  const padded = ` ${normalize(query)} `;
+
+  const ranked = index
+    .filter((d) => !d.doc.pinned)
+    .map((d) => {
+      let score = bm25(d, terms);
+      for (const p of d.phrases) if (padded.includes(` ${p} `)) score += 2;
+      return { doc: d.doc, score };
+    })
+    .filter((r) => r.score > 0.5)
+    .sort((a, b) => b.score - a.score);
+
+  const best = ranked[0]?.score ?? 0;
+  const picked = ranked.filter((r) => r.score >= best * 0.35).slice(0, limit).map((r) => r.doc);
+  return [...universityDocs.filter((d) => d.pinned), ...picked];
+}
