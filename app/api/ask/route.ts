@@ -2,6 +2,7 @@
 // The API key stays on the server (.env), never in the browser.
 import { gate, gateReply } from "@/lib/gate";
 import type { UniversityDoc } from "@/lib/rag";
+import { toSources } from "@/lib/sources";
 import { getEntry, search } from "@/lib/search";
 import type { Lang } from "@/lib/types";
 
@@ -47,7 +48,8 @@ function buildSystemPrompt(docs: UniversityDoc[], question: string, lang: Lang):
     "If the documents do not contain the answer, say so in one sentence and point to www.univ-nkc.mr or info.un@univ-nkc.mr.",
     `If the question is not about the University of Nouakchott, studying there or this app, or makes no sense, reply exactly: "${offTopic}"`,
     `Today is ${today}. Give the year of figures and deadlines, and say when a deadline has passed.`,
-    "Do not mention 'documents', 'sources' or numbers in brackets: answer naturally, as someone who knows the university.",
+    "Do not mention 'documents', 'sources' or numbers in brackets in the answer: answer naturally, as someone who knows the university.",
+    "After the answer, on a last separate line, write SOURCES: followed by the numbers of the documents you actually used (for example SOURCES: 2,3), or SOURCES: none if you used none or if the documents did not contain the answer.",
     "",
     `DOCUMENTS:\n\n${documents}`,
     appEntry ? `\nAbout this app (only if the question is about the app):\nQ: ${appEntry.question}\nA: ${appEntry.answer_fr}` : "",
@@ -112,15 +114,35 @@ export async function POST(req: Request) {
       }
       const data = await res.json();
       const choice = data?.choices?.[0];
-      let answer: string = choice?.message?.content?.trim() ?? "";
+      const { text, used } = splitSources(choice?.message?.content?.trim() ?? "");
       // Cut off by the token limit: drop the unfinished last sentence rather than show half of it.
-      if (choice?.finish_reason === "length") answer = lastFullSentences(answer);
-      if (answer) return Response.json({ answer, kind: "rag" });
+      const answer = choice?.finish_reason === "length" ? lastFullSentences(text) : text;
+      if (answer) {
+        const docs = decision.retrieval.docs;
+        // No SOURCES line at all (cut off or forgotten): fall back to the best-ranked passage.
+        const picked = used ?? (docs.length > 1 ? [2] : []);
+        const sources =
+          answer === gateReply("offtopic", lang)
+            ? []
+            : toSources(picked.map((n) => docs[n - 1]?.source).filter((s): s is string => !!s));
+        return Response.json({ answer, kind: "rag", sources });
+      }
     } catch {
       // Timeout or network error: try once more.
     }
   }
   return Response.json({ error: "DeepSeek unreachable" }, { status: 504 });
+}
+
+/**
+ * Separates the model's "SOURCES: 2,3" line from the answer. `used` is the list of document numbers,
+ * [] for "SOURCES: none", or null when the line is missing.
+ */
+function splitSources(raw: string): { text: string; used: number[] | null } {
+  const m = raw.match(/\n?\s*(?:\*\*)?SOURCES?\s*[:：]\s*([^\n]*)\s*$/i);
+  if (!m) return { text: raw, used: null };
+  const used = [...new Set((m[1].match(/\d+/g) ?? []).map(Number))];
+  return { text: raw.slice(0, m.index).trim(), used };
 }
 
 /** The text up to its last complete sentence (French or Arabic punctuation). */

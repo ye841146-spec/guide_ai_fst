@@ -145,12 +145,28 @@
     "source": "Eljewahir, chiffres du MESRS pour 2026-2027 ; annonces d'universités algériennes (2026) ; Rapport annuel 2024-2025"
   },
   {
-    "id": "campus-vie",
-    "title": "Campus, logement, restaurant et transport universitaires",
-    "title_ar": "المركب الجامعي والسكن والمطعم والنقل الجامعي",
-    "keywords": ["campus", "complexe universitaire", "nouveau campus", "où", "localisation", "logement", "cité universitaire", "chambre", "lits", "restaurant", "repas", "ticket", "prix", "manger", "transport", "bus", "BHNS", "abonnement", "trajet", "CNOU", "œuvres universitaires", "grève", "المركب الجامعي", "الحرم الجامعي", "السكن الجامعي", "السكن", "الحي الجامعي", "غرفة", "المطعم الجامعي", "المطعم", "وجبة", "الوجبات", "تذكرة", "النقل", "النقل الجامعي", "الباص", "الحافلة", "اشتراك", "المركز الوطني للخدمات الجامعية", "الخدمات الجامعية", "إضراب", "اطوبيس", "الكار"],
-    "text": "Campus : l'Université de Nouakchott est principalement installée dans le nouveau complexe universitaire au nord-ouest de Nouakchott (commune de Tevragh Zeina), hors du centre-ville, à environ 20 km de certains quartiers. Le complexe a ajouté une capacité de 11 000 places ; la partie de la FST compte 38 laboratoires, 10 amphithéâtres et 80 salles de cours. Les services aux étudiants (logement, restauration, transport) sont gérés par le Centre national des œuvres universitaires (CNOU, المركز الوطني للخدمات الجامعية). Logement : la cité universitaire a environ 4 000 lits. Restaurant universitaire : en novembre 2026, le CNOU a confirmé que les prix ne changent pas : 5 nouvelles ouguiyas (MRU) le petit-déjeuner, 5 le déjeuner et 5 le dîner. Transport : environ 30 000 étudiants se rendent chaque jour au campus en bus (trajet jusqu'à 1 h 30). En octobre 2026, de nouveaux tarifs ont provoqué une grève étudiante ; selon l'accord rapporté au 30 octobre 2026, l'abonnement mensuel est de 3 500 anciennes ouguiyas (350 MRU) pour 50 trajets sur les bus BHNS, les arrêts traditionnels sans bus rapide gardent l'ancien tarif avec paiement par application, des carnets de 10 tickets (2 semaines) et 20 tickets (1 mois) existent, et le transport est gratuit pour environ 9 900 étudiants inscrits au registre social. Ces conditions peuvent changer : vérifier auprès du CNOU.",
-    "source": "AMI (inauguration du complexe universitaire) ; Wikipédia ; Mauritania13 (01/11/2026) ; Assafir Al Arabi, tribune du 12/11/2026"
+    "id": "campus",
+    "title": "Campus : le complexe universitaire",
+    "title_ar": "المركب الجامعي لجامعة نواكشوط",
+    "keywords": ["campus", "complexe universitaire", "nouveau campus", "localisation", "bâtiments", "amphithéâtre", "laboratoires", "salles", "capacité", "المركب الجامعي", "الحرم الجامعي", "موقع الجامعة", "أين توجد", "المدرجات", "المختبرات", "القاعات", "فين الجامعة"],
+    "text": "L'Université de Nouakchott est principalement installée dans le nouveau complexe universitaire, au nord-ouest de Nouakchott (commune de Tevragh Zeina), hors du centre-ville, à environ 20 km de certains quartiers. Ce complexe a ajouté 11 000 places à la capacité de l'université. La partie de la Faculté des sciences et techniques compte 38 laboratoires, 10 amphithéâtres et 80 salles de cours. L'adresse officielle de l'université est Tevragh Zeina, Nouakchott.",
+    "source": "AMI (inauguration du complexe universitaire) ; Wikipédia"
+  },
+  {
+    "id": "logement-restaurant",
+    "title": "Logement et restaurant universitaires (CNOU)",
+    "title_ar": "السكن والمطعم الجامعي",
+    "keywords": ["logement", "cité universitaire", "chambre", "lits", "héberger", "restaurant", "restaurant universitaire", "repas", "ticket", "petit-déjeuner", "déjeuner", "dîner", "manger", "CNOU", "œuvres universitaires", "السكن الجامعي", "السكن", "الحي الجامعي", "غرفة", "المطعم الجامعي", "المطعم", "وجبة", "الوجبات", "الفطور", "الغداء", "العشاء", "تذكرة", "المركز الوطني للخدمات الجامعية", "الخدمات الجامعية"],
+    "text": "Le logement, la restauration et le transport des étudiants sont gérés par le Centre national des œuvres universitaires (CNOU, المركز الوطني للخدمات الجامعية). Logement : la cité universitaire compte environ 4 000 lits ; les boursiers doivent faire leurs démarches de logement dans les délais. Restaurant universitaire : chaque repas coûte 5 nouvelles ouguiyas (5 MRU). Le petit-déjeuner coûte 5 MRU, le déjeuner 5 MRU et le dîner 5 MRU, soit 15 MRU pour les trois repas d'une journée. Le 1er novembre 2026, le CNOU a démenti toute hausse : ces prix sont inchangés.",
+    "source": "Mauritania13 (01/11/2026) ; Assafir Al Arabi, tribune du 12/11/2026"
+  },
+  {
+    "id": "transport",
+    "title": "Transport universitaire (bus)",
+    "title_ar": "النقل الجامعي",
+    "keywords": ["transport", "bus", "BHNS", "abonnement", "trajet", "ticket de bus", "arrêt", "navette", "grève", "gratuit", "registre social", "النقل", "النقل الجامعي", "الباص", "الحافلة", "الحافلات", "اشتراك", "محطة", "إضراب", "مجاني", "اطوبيس", "الكار"],
+    "text": "Environ 30 000 étudiants vont chaque jour au complexe universitaire en bus ; le trajet peut durer jusqu'à 1 h 30. Le transport est organisé par le Ministère de l'Enseignement supérieur, le CNOU et la société de transport public. En octobre 2026, de nouveaux tarifs ont provoqué une grève étudiante. Selon l'accord rapporté au 30 octobre 2026 : abonnement mensuel de 350 MRU (3 500 anciennes ouguiyas) pour 50 trajets sur les bus BHNS ; les arrêts traditionnels sans bus rapide gardent l'ancien tarif, payé par application ; carnets de 10 tickets (valables 2 semaines) et de 20 tickets (valables 1 mois) ; transport gratuit pour environ 9 900 étudiants inscrits au registre social. Ces conditions viennent d'une tribune de presse et peuvent changer : vérifier auprès du CNOU.",
+    "source": "Assafir Al Arabi, tribune du 12/11/2026"
   },
   {
     "id": "calendrier",

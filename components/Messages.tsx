@@ -52,6 +52,23 @@ export function MessageItem({ msg }: { msg: Message }) {
     return (
       <div className="msg-assistant" {...bidi}>
         <p className="answer-text">{msg.text}</p>
+        {msg.sources && msg.sources.length > 0 && (
+          <p className="answer-sources">
+            <span className="answer-sources-label">{s.sources}</span>
+            {msg.sources.map((src, i) => (
+              <span key={src.label}>
+                {i > 0 && <span aria-hidden="true"> · </span>}
+                {src.url ? (
+                  <a href={src.url} target="_blank" rel="noopener noreferrer" dir="ltr">
+                    {src.label}
+                  </a>
+                ) : (
+                  <span dir="ltr">{src.label}</span>
+                )}
+              </span>
+            ))}
+          </p>
+        )}
       </div>
     );
   }

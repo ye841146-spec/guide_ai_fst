@@ -16,10 +16,16 @@ export interface KBEntry {
   answer_hassaniya: string;
 }
 
+/** A document an answer relies on, shown under the answer. */
+export interface Source {
+  label: string;
+  url?: string;
+}
+
 export type Message =
   | { id: string; role: "user"; text: string }
-  /** Answer written by DeepSeek. */
-  | { id: string; role: "assistant"; kind: "remote"; text: string; lang: Lang }
+  /** Answer written by DeepSeek, with the documents it relied on. */
+  | { id: string; role: "assistant"; kind: "remote"; text: string; lang: Lang; sources?: Source[] }
   /** Placeholder while DeepSeek is answering. */
   | { id: string; role: "assistant"; kind: "pending"; lang: Lang }
   /** No answer: the device was offline or DeepSeek could not be reached. */

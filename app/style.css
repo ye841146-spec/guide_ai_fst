@@ -426,22 +426,31 @@ textarea:focus-visible {
   font-weight: 700;
 }
 
-.source {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  margin-top: 12px;
-  padding: 2px 10px;
-  border-radius: 999px;
-  background: var(--source-bg);
+/* Documents the answer relies on, under the answer */
+.answer-sources {
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px solid var(--source-bg);
+  color: var(--ink-soft);
+  font-size: 0.8rem;
+  line-height: 1.6;
+}
+
+.answer-sources-label {
+  margin-inline-end: 6px;
   color: var(--source-ink);
-  font-size: 0.78rem;
   font-weight: 600;
 }
 
-.source.is-online {
-  background: var(--status-bg);
-  color: var(--green-text);
+.answer-sources a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--source-ink);
+  text-underline-offset: 2px;
+}
+
+.answer-sources a:hover {
+  color: var(--source-ink);
 }
 
 /* Three dots while the online answer loads */

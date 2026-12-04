@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { HTML_LANG, t } from "@/lib/i18n";
 import { detectLanguage } from "@/lib/search";
-import type { Conversation, Lang, LangMode, Message, Theme } from "@/lib/types";
+import type { Conversation, Lang, LangMode, Message, Source, Theme } from "@/lib/types";
 import Account from "./Account";
 import Composer from "./Composer";
 import Frugality from "./Frugality";
@@ -247,8 +247,12 @@ export default function Chat() {
       body: JSON.stringify({ question: text, lang: replyLang, history }),
     })
       .then((res) => (res.ok ? res.json() : Promise.reject(res.status)))
-      .then((data: { answer?: string }) =>
-        replacePending(data.answer ? { role: "assistant", kind: "remote", text: data.answer, lang: replyLang } : failed),
+      .then((data: { answer?: string; sources?: Source[] }) =>
+        replacePending(
+          data.answer
+            ? { role: "assistant", kind: "remote", text: data.answer, lang: replyLang, sources: data.sources ?? [] }
+            : failed,
+        ),
       )
       .catch(() => replacePending(failed));
   }
