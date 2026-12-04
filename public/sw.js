@@ -2,7 +2,7 @@
 // - Page (HTML): network first, cached copy when offline.
 // - /_next/static/* (hashed, never changes): cache first.
 // - /api/*: never cached (online answers only).
-const CACHE = "af-v8";
+const CACHE = "af-v9";
 
 // Cache the page and every static file it references, at install time.
 self.addEventListener("install", (event) => {

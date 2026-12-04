@@ -1,8 +1,9 @@
 // Retrieval for DeepSeek (RAG): finds the passages about the University of Nouakchott that best match a question.
 // BM25 ranking over data/university.json, with the same normalization as the local search
 // (accents, Arabic letter variants, Hassaniya letters, "al-" prefixes) and tolerance for typos.
-// Runs on the server in well under a millisecond: 20 short passages, no embeddings, no extra API call.
-import docsData from "@/data/university.json";
+// Runs in well under a millisecond, on the server (context for DeepSeek) and in the browser (offline answers):
+// 29 short passages in French, Arabic and English, no embeddings, no model, no network.
+import docsData from "../data/university.json";
 import { normalize, tokenize, wordScore } from "./search";
 
 export interface UniversityDoc {
@@ -11,8 +12,12 @@ export interface UniversityDoc {
   pinned?: boolean;
   title: string;
   title_ar: string;
+  title_en: string;
   keywords: string[];
+  keywords_en: string[];
   text: string;
+  text_ar: string;
+  text_en: string;
   source: string;
 }
 
@@ -39,10 +44,11 @@ function addTokens(tf: Map<string, number>, text: string, weight: number): numbe
 const index: IndexedDoc[] = universityDocs.map((doc) => {
   const tf = new Map<string, number>();
   let length = 0;
-  length += addTokens(tf, doc.keywords.join(" "), WEIGHT.keywords);
-  length += addTokens(tf, `${doc.title} ${doc.title_ar}`, WEIGHT.title);
-  length += addTokens(tf, doc.text, WEIGHT.text);
-  const phrases = doc.keywords.map(normalize).filter((k) => k.includes(" "));
+  length += addTokens(tf, [...doc.keywords, ...doc.keywords_en].join(" "), WEIGHT.keywords);
+  length += addTokens(tf, `${doc.title} ${doc.title_ar} ${doc.title_en}`, WEIGHT.title);
+  // The three versions of the text: a question finds its passage in its own language.
+  length += addTokens(tf, `${doc.text} ${doc.text_ar} ${doc.text_en}`, WEIGHT.text);
+  const phrases = [...doc.keywords, ...doc.keywords_en].map(normalize).filter((k) => k.includes(" "));
   return { doc, tf, length, phrases };
 });
 
@@ -105,11 +111,14 @@ function rank(query: string): { doc: UniversityDoc; score: number }[] {
 // everyday words of the body ("monde", "compte", "font") do not make any question look relevant.
 // Keywords too general to tell a university question from any other ("combien font 2 + 2", "le prix de l'iPhone").
 const GENERIC = new Set(
-  tokenize("combien nombre prix liste date dates quand où donne faire cas meilleure meilleur كم عدد أفضل افضل متى أين"),
+  tokenize(
+    "combien nombre prix liste date dates quand où donne faire cas meilleure meilleur كم عدد أفضل افضل متى أين " +
+      "number price list best online application platform profile time day cost info information get",
+  ),
 );
 const domainVocabulary = new Set(
   universityDocs
-    .flatMap((d) => tokenize([...d.keywords, d.title, d.title_ar].join(" ")))
+    .flatMap((d) => tokenize([...d.keywords, ...d.keywords_en, d.title, d.title_ar, d.title_en].join(" ")))
     .filter((t) => !GENERIC.has(t) && !/^\d+$/.test(t)),
 );
 const domainList = [...domainVocabulary];
@@ -123,7 +132,8 @@ export function domainWords(query: string): string[] {
         !/^\d+$/.test(w) &&
       domainList.some((t) => {
         const s = wordScore(w, t);
-          return s === 2 || (s === 1 && t[0] === w[0]);
+          // Prefixes only from 5 letters, so "trou" (trou noir) does not match "trouve".
+          return (s === 2 && w.length >= 5) || (s === 1 && t[0] === w[0]);
         })),
   );
 }
@@ -133,6 +143,8 @@ export interface Retrieval {
   docs: UniversityDoc[];
   /** BM25 score of the best passage. */
   best: number;
+  /** BM25 score of each passage of `docs` (the pinned card counts as 0). */
+  scores: number[];
 }
 
 /**
@@ -142,6 +154,11 @@ export interface Retrieval {
 export function retrieve(query: string, limit = 3): Retrieval {
   const ranked = rank(query);
   const best = ranked[0]?.score ?? 0;
-  const picked = ranked.filter((r) => r.score >= best * 0.35).slice(0, limit).map((r) => r.doc);
-  return { docs: [...universityDocs.filter((d) => d.pinned), ...picked], best };
+  const picked = ranked.filter((r) => r.score >= best * 0.35).slice(0, limit);
+  const pinned = universityDocs.filter((d) => d.pinned);
+  return {
+    docs: [...pinned, ...picked.map((r) => r.doc)],
+    best,
+    scores: [...pinned.map(() => 0), ...picked.map((r) => r.score)],
+  };
 }

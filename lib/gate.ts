@@ -24,26 +24,31 @@ const REPLIES: Record<"unclear" | "offtopic" | "hello" | "thanks" | "bye", Recor
     fr: "Je n'ai pas compris votre question. Pouvez-vous la reformuler en quelques mots ?",
     ar: "لم أفهم سؤالك. هل يمكنك إعادة صياغته بكلمات بسيطة؟",
     hassaniya: "ما فهمت سؤالك. عاود اكتبو بكلمات ساهلين.",
+    en: "I did not understand your question. Could you rephrase it in a few words?",
   },
   offtopic: {
     fr: "Je réponds seulement aux questions sur l'Université de Nouakchott : inscription, facultés, filières, examens, bourses et vie étudiante.",
     ar: "أجيب فقط عن الأسئلة المتعلقة بجامعة نواكشوط: التسجيل، الكليات، الشعب، الامتحانات، المنح والحياة الطلابية.",
     hassaniya: "آن نجاوب غير على أسئلة جامعة نواكشوط: التسجيل، الكليات، الشعب، الامتحانات، المنح والحياة الطلابية.",
+    en: "I only answer questions about the University of Nouakchott: registration, faculties, programs, exams, scholarships and student life.",
   },
   hello: {
     fr: "Bonjour ! Posez-moi votre question sur l'Université de Nouakchott.",
     ar: "أهلاً! اطرح سؤالك عن جامعة نواكشوط.",
     hassaniya: "مرحبا بيك! سولني عن جامعة نواكشوط.",
+    en: "Hello! Ask me your question about the University of Nouakchott.",
   },
   thanks: {
     fr: "Avec plaisir ! Avez-vous une autre question ?",
     ar: "عفواً! هل لديك سؤال آخر؟",
     hassaniya: "مرحبا! عندك سؤال آخر؟",
+    en: "You're welcome! Do you have another question?",
   },
   bye: {
     fr: "Au revoir et bonne réussite !",
     ar: "مع السلامة، وبالتوفيق!",
     hassaniya: "مع السلامة، الله يوفقك!",
+    en: "Goodbye and good luck!",
   },
 };
 
@@ -53,12 +58,17 @@ const SMALL_TALK: Record<"hello" | "thanks" | "bye", string[]> = {
     "bonjour", "salut", "bonsoir", "slt", "bjr", "hello", "hi", "salam", "cc", "coucou", "ca va", "comment ca va",
     "bonjour ca va", "salut ca va", "bonsoir ca va", "salam alaykoum", "salam alaikum", "السلام عليكم", "سلام", "مرحبا", "أهلا", "اهلا",
     "صباح الخير", "مساء الخير", "كيف حالك", "اشحالك", "لاباس", "شحالك",
+    "hey", "good morning", "good evening", "how are you", "hello how are you", "hi how are you",
   ],
   thanks: [
     "merci", "merci beaucoup", "mrc", "ok", "okay", "ok merci", "d accord", "super", "parfait", "genial", "top",
     "شكرا", "شكرا جزيلا", "مشكور", "بارك الله فيك", "زين", "تمام", "طيب", "اوكي",
+    "thanks", "thank you", "thank you very much", "thx", "great", "perfect", "ok thanks", "ok thank you",
   ],
-  bye: ["au revoir", "bye", "ciao", "a plus", "bonne nuit", "مع السلامة", "وداعا", "تصبح على خير", "بالسلامة"],
+  bye: [
+    "au revoir", "bye", "ciao", "a plus", "bonne nuit", "مع السلامة", "وداعا", "تصبح على خير", "بالسلامة",
+    "goodbye", "good bye", "see you", "good night",
+  ],
 };
 const smallTalk = new Map<string, keyof typeof SMALL_TALK>();
 for (const [kind, phrases] of Object.entries(SMALL_TALK) as [keyof typeof SMALL_TALK, string[]][]) {
@@ -70,7 +80,8 @@ function looksLikeNonsense(text: string): boolean {
   const norm = normalize(text);
   const letters = norm.replace(/[^\p{L}]/gu, "");
   if (letters.length < 2) return true;
-  if (/(.)\1{3,}/u.test(letters)) return true; // "aaaa", "هههههه"
+  // "aaaa", "هههههه": checked word by word, so "a été créée en" ("éeee" once joined) is not caught.
+  if (norm.split(" ").some((w) => /(\p{L})\1{3,}/u.test(w))) return true;
   if (/azert|qwert|qsdf|asdf|wxcv|zxcv|uiop|(bla){2,}/.test(letters)) return true; // keyboard rows, "blablabla"
 
   const words = norm.split(" ").filter((w) => /\p{L}/u.test(w));

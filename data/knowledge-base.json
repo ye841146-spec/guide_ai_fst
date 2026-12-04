@@ -6,10 +6,12 @@
     "question": "Bonjour, comment ça va ?",
     "question_ar": "مرحبا، كيف حالك؟",
     "question_hassaniya": "اشحالك؟",
+    "question_en": "Hello, how are you?",
     "keywords": ["bonjour", "salut", "bonsoir", "slt", "bjr", "salam", "hello", "coucou", "السلام", "سلام", "مرحبا", "اهلا", "اشحالك", "لاباس", "صباح"],
-    "answer_fr": "Bonjour, je vais bien, merci. Je suis un assistant qui fonctionne sans internet. Posez-moi votre question.",
-    "answer_ar": "أهلاً، أنا بخير، شكراً. أنا مساعد يعمل بدون إنترنت. اطرح سؤالك.",
-    "answer_hassaniya": "السلام عليكم، لاباس، الحمد لله. آن مساعد يخدم بلا انترنت. سولني عن اللي تبغي."
+    "answer_fr": "Bonjour ! Je suis l'assistant de l'Université de Nouakchott. Posez-moi votre question : inscription, facultés, examens, bourses…",
+    "answer_ar": "أهلاً! أنا مساعد جامعة نواكشوط. اطرح سؤالك: التسجيل، الكليات، الامتحانات، المنح…",
+    "answer_hassaniya": "مرحبا بيك! آن مساعد جامعة نواكشوط. سولني: التسجيل، الكليات، الامتحانات، المنح…",
+    "answer_en": "Hello! I am the University of Nouakchott assistant. Ask me your question: registration, faculties, exams, scholarships…"
   },
   {
     "id": 2,
@@ -18,10 +20,12 @@
     "question": "Qui es-tu et que sais-tu faire ?",
     "question_ar": "من أنت وماذا تستطيع أن تفعل؟",
     "question_hassaniya": "منهو انت وشنهو تعرف تعدل؟",
+    "question_en": "Who are you and what can you do?",
     "keywords": ["qui", "toi", "assistant", "role", "capable", "aide", "aider", "fonction", "من انت", "مساعد", "تستطيع", "تفعل", "منهو", "تعدل", "تعرف"],
-    "answer_fr": "Je suis un assistant léger qui répond à vos questions à partir d'une base de connaissances stockée sur votre appareil. Je fonctionne en français, en arabe et en hassaniya, même sans connexion.",
-    "answer_ar": "أنا مساعد خفيف يجيب على أسئلتك من قاعدة معارف مخزنة على جهازك. أعمل بالفرنسية والعربية والحسانية، حتى بدون اتصال.",
-    "answer_hassaniya": "آن مساعد خفيف نجاوبك من معلومات محطوطة فتلفونك. نتكلم بالفرنسية والعربية والحسانية، حتى إلى ما كان انترنت."
+    "answer_fr": "Je suis un assistant léger pour les étudiants de l'Université de Nouakchott. Je réponds en français, en arabe, en hassaniya et en anglais à partir de documents sur l'université : en ligne avec DeepSeek, et sans réseau directement sur votre appareil.",
+    "answer_ar": "أنا مساعد خفيف لطلاب جامعة نواكشوط. أجيب بالعربية والفرنسية والحسانية والإنجليزية انطلاقاً من وثائق عن الجامعة: عبر DeepSeek عند الاتصال، ومباشرة على جهازك دون شبكة.",
+    "answer_hassaniya": "آن مساعد خفيف لطلاب جامعة نواكشوط. نجاوب بالعربية والفرنسية والحسانية والإنجليزية من وثائق عن الجامعة: بـ DeepSeek إلى كنت متصل، وفتلفونك بلا انترنت.",
+    "answer_en": "I am a lightweight assistant for University of Nouakchott students. I answer in French, Arabic, Hassaniya and English from documents about the university: with DeepSeek when online, and directly on your device without a network."
   },
   {
     "id": 3,
@@ -30,10 +34,12 @@
     "question": "Est-ce que l'application marche sans internet ?",
     "question_ar": "هل يعمل التطبيق بدون إنترنت؟",
     "question_hassaniya": "التطبيق يخدم بلا انترنت؟",
+    "question_en": "Does the application work without internet?",
     "keywords": ["internet", "hors ligne", "hors-ligne", "offline", "connexion", "reseau", "wifi", "anternet", "انترنت", "إنترنت", "شبكة", "اتصال", "بدون", "بلا", "كونكسيون"],
-    "answer_fr": "Oui. Toutes les réponses sont stockées sur votre appareil. Sans internet, l'assistant fonctionne entièrement. La connexion n'est jamais obligatoire.",
-    "answer_ar": "نعم. كل الإجابات مخزنة على جهازك. بدون إنترنت يعمل المساعد بالكامل. الاتصال ليس ضرورياً أبداً.",
-    "answer_hassaniya": "ايه. ڭاع الأجوبة محطوطة فتلفونك. بلا انترنت المساعد يخدم مزيان. الانترنت ماهو لازم."
+    "answer_fr": "Oui, en partie. Après une première visite en ligne, l'application et les documents sur l'université restent sur votre appareil : sans réseau, l'assistant répond en reprenant les phrases de ces documents. Les réponses rédigées par DeepSeek et la dictée vocale demandent internet.",
+    "answer_ar": "نعم، جزئياً. بعد زيارة أولى مع الإنترنت، يبقى التطبيق ووثائق الجامعة على جهازك: ودون شبكة يجيب المساعد بجمل من هذه الوثائق. أما الإجابات التي يكتبها DeepSeek والإملاء الصوتي فتحتاج إلى الإنترنت.",
+    "answer_hassaniya": "آه، شوية. من بعد أول مرة بالانترنت، التطبيق والوثائق يبگاو فتلفونك: وبلا انترنت المساعد يجاوب بكلام من الوثائق. الأجوبة اللي يكتب DeepSeek والإملاء بالصوت يحتاجو الانترنت.",
+    "answer_en": "Yes, in part. After a first visit online, the app and the documents about the university stay on your device: without a network, the assistant answers with sentences from these documents. Answers written by DeepSeek and voice dictation need internet."
   },
   {
     "id": 4,
@@ -42,10 +48,12 @@
     "question": "Mes données sont-elles envoyées à un serveur ?",
     "question_ar": "هل تُرسل بياناتي إلى خادم؟",
     "question_hassaniya": "معلوماتي يرسلوهم لشي سيرفير؟",
+    "question_en": "Is my data sent to a server?",
     "keywords": ["donnees", "donnee", "prive", "vie privee", "confidentialite", "serveur", "securite", "envoye", "بيانات", "بياناتي", "خصوصية", "خادم", "سيرفير", "امان", "معلوماتي"],
-    "answer_fr": "Les questions auxquelles la base locale répond restent sur votre appareil. Seulement si la base locale ne trouve rien et que vous êtes en ligne, la question est envoyée à DeepSeek pour obtenir une réponse. L'historique reste sur votre appareil ; si vous vous connectez à un compte (facultatif), il est aussi sauvegardé dans ce compte, visible par vous seul. Vous pouvez tout effacer depuis le panneau Historique.",
-    "answer_ar": "الأسئلة التي تجيب عنها القاعدة المحلية تبقى على جهازك. فقط إذا لم تجد القاعدة المحلية شيئاً وكنت متصلاً، يُرسل السؤال إلى DeepSeek للحصول على إجابة. السجل يبقى على جهازك، وإذا سجّلت الدخول إلى حساب (اختياري) يُحفظ أيضاً في حسابك ولا يراه غيرك. يمكنك مسح كل شيء من لوحة السجل.",
-    "answer_hassaniya": "الأسئلة اللي تجاوب عليها المعلومات اللي فالتلفون تبگى عندك. غير إلى ما لگات شي وانت متصل، السؤال يمشي لـ DeepSeek باش يجيب جواب. السجل يبگى فتلفونك، وإلى دخلت لحساب (ماهو لازم) يتحفظ حتى فحسابك وحد ما يشوفو غيرك. تگد تمسح ڭاع شي من السجل."
+    "answer_fr": "En ligne, votre question et les derniers échanges de la discussion sont envoyés à notre serveur puis à DeepSeek pour rédiger la réponse ; la clé d'API reste sur le serveur. Hors ligne ou en mode économie de données, rien ne quitte votre appareil. L'historique reste sur votre appareil, et vous pouvez l'effacer depuis le panneau Historique.",
+    "answer_ar": "عند الاتصال، يُرسَل سؤالك وآخر رسائل المحادثة إلى خادمنا ثم إلى DeepSeek لكتابة الإجابة، ويبقى مفتاح الواجهة البرمجية على الخادم. دون اتصال أو في وضع توفير البيانات، لا يغادر شيء جهازك. يبقى السجل على جهازك ويمكنك مسحه من لوحة السجل.",
+    "answer_hassaniya": "إلى كنت متصل، سؤالك وآخر كلام المحادثة يمشيو لخادمنا ومن بعد لـ DeepSeek باش يكتب الجواب، والمفتاح يبگى فالخادم. بلا انترنت ولا فوضع توفير البيانات، حتى شي ما يخرج من تلفونك. السجل يبگى فتلفونك وتگدر تمسحو من لوحة السجل.",
+    "answer_en": "Online, your question and the last messages of the chat are sent to our server and then to DeepSeek to write the answer; the API key stays on the server. Offline or in data-saver mode, nothing leaves your device. The history stays on your device and you can delete it from the History panel."
   },
   {
     "id": 5,
@@ -53,10 +61,12 @@
     "question": "Comment effacer mes données ?",
     "question_ar": "كيف أمسح بياناتي؟",
     "question_hassaniya": "كيفاش نمسح معلوماتي؟",
+    "question_en": "How do I delete my data?",
     "keywords": ["effacer", "supprimer", "vider", "nettoyer", "historique", "reset", "efacer", "suprimer", "مسح", "امسح", "حذف", "احذف", "نمسح", "السجل", "المحادثة"],
-    "answer_fr": "Appuyez sur « Nouvelle discussion » : la conversation enregistrée sur votre appareil est effacée immédiatement.",
-    "answer_ar": "اضغط على «محادثة جديدة»: تُمسح المحادثة المحفوظة على جهازك فوراً.",
-    "answer_hassaniya": "اضغط على «محادثة جديدة»: المحادثة اللي فتلفونك تنمسح ذيك الساعة."
+    "answer_fr": "Ouvrez le panneau Historique : supprimez une discussion avec l'icône corbeille, ou tout effacer avec « Effacer tout l'historique ».",
+    "answer_ar": "افتح لوحة السجل: احذف محادثة بأيقونة سلة المهملات، أو امسح كل شيء بزر «مسح كل السجل».",
+    "answer_hassaniya": "حل لوحة السجل: امسح محادثة بأيقونة الزبالة، ولا امسح ڭاع شي بـ «امسح ڭاع السجل».",
+    "answer_en": "Open the History panel: delete a chat with the trash icon, or erase everything with “Clear all history”."
   },
   {
     "id": 6,
@@ -65,10 +75,12 @@
     "question": "Quelles langues parles-tu ?",
     "question_ar": "ما هي اللغات التي تتكلمها؟",
     "question_hassaniya": "شنهي اللغات اللي تتكلم؟",
+    "question_en": "What languages do you speak?",
     "keywords": ["langue", "langues", "francais", "arabe", "hassaniya", "hassania", "traduction", "parler", "لغة", "اللغات", "عربية", "فرنسية", "حسانية", "الحسانية", "تتكلم"],
-    "answer_fr": "Je parle français, arabe et hassaniya. Je détecte la langue de votre question automatiquement, ou vous pouvez la choisir en haut de l'écran.",
-    "answer_ar": "أتكلم الفرنسية والعربية والحسانية. أكتشف لغة سؤالك تلقائياً، أو يمكنك اختيارها في أعلى الشاشة.",
-    "answer_hassaniya": "نتكلم الفرنسية والعربية والحسانية. نعرف لغة سؤالك وحدي، ولا تختارها انت من فوگ."
+    "answer_fr": "Je parle français, arabe, hassaniya et anglais. Je détecte la langue de votre question automatiquement, ou vous pouvez la choisir en haut de l'écran.",
+    "answer_ar": "أتكلم العربية والفرنسية والحسانية والإنجليزية. أكتشف لغة سؤالك تلقائياً، أو يمكنك اختيارها أعلى الشاشة.",
+    "answer_hassaniya": "نتكلم العربية والفرنسية والحسانية والإنجليزية. نعرف لغة سؤالك وحدي، ولا تگدر تختارها فوگ الشاشة.",
+    "answer_en": "I speak French, Arabic, Hassaniya and English. I detect the language of your question automatically, or you can choose it at the top of the screen."
   },
   {
     "id": 7,
@@ -76,10 +88,12 @@
     "question": "Comment utiliser le micro ?",
     "question_ar": "كيف أستعمل الميكروفون؟",
     "question_hassaniya": "كيفاش نستعمل الميكرو؟",
+    "question_en": "How do I use the microphone?",
     "keywords": ["micro", "voix", "vocal", "parler", "dicter", "audio", "microphone", "oral", "صوت", "ميكروفون", "ميكرو", "الصوت", "اتكلم", "نتكلم", "تسجيل"],
-    "answer_fr": "Appuyez sur le bouton micro à côté du champ de texte, parlez, puis envoyez. La dictée dépend de votre navigateur (Chrome ou Edge conseillés).",
-    "answer_ar": "اضغط على زر الميكروفون بجانب خانة الكتابة، تكلم، ثم أرسل. الإملاء الصوتي يعتمد على متصفحك (يُنصح بكروم أو إيدج).",
-    "answer_hassaniya": "اضغط على زر الميكرو اللي حذا خانة الكتيبة، تكلم وارسل. هاذ الشي يتعلق بالمتصفح (كروم ولا إيدج أحسن)."
+    "answer_fr": "Appuyez sur le micro à côté du champ de texte, parlez, puis envoyez. La dictée utilise le service de votre navigateur et demande internet (Chrome ou Edge conseillés). Le bouton haut-parleur sous une réponse la lit à voix haute, avec les voix installées sur l'appareil.",
+    "answer_ar": "اضغط على الميكروفون بجانب خانة النص، تكلّم، ثم أرسل. يستعمل الإملاء خدمة متصفحك ويحتاج إلى الإنترنت (يُنصح بـ Chrome أو Edge). وزر مكبّر الصوت تحت الإجابة يقرؤها بصوت مسموع بالأصوات المثبّتة على الجهاز.",
+    "answer_hassaniya": "اضغط على الميكرو جنب خانة الكتابة، تكلم، ومن بعد ارسل. الإملاء يحتاج الانترنت (Chrome ولا Edge أحسن). وزر الصوت تحت الجواب يقراه لك بالأصوات اللي فالتلفون.",
+    "answer_en": "Tap the microphone next to the text box, speak, then send. Dictation uses your browser's service and needs internet (Chrome or Edge recommended). The speaker button under an answer reads it aloud with the voices installed on the device."
   },
   {
     "id": 8,
@@ -87,10 +101,12 @@
     "question": "Comment poser une bonne question ?",
     "question_ar": "كيف أطرح سؤالاً جيداً؟",
     "question_hassaniya": "كيفاش نسول سؤال زين؟",
+    "question_en": "How do you ask a good question?",
     "keywords": ["utiliser", "mode d'emploi", "aide", "help", "poser", "question", "marche", "fonctionne", "استعمال", "مساعدة", "سؤال", "اسال", "نسول", "طريقة", "كيفاش"],
     "answer_fr": "Écrivez une question courte avec les mots importants, par exemple « horaires inscription ». Vous pouvez aussi choisir une des questions fréquentes.",
     "answer_ar": "اكتب سؤالاً قصيراً بالكلمات المهمة، مثلاً «مواعيد التسجيل». يمكنك أيضاً اختيار أحد الأسئلة الشائعة.",
-    "answer_hassaniya": "اكتب سؤال قصير بالكلمات المهمة، كيف «وقت التسجيل». ولا اختار واحد من الأسئلة اللي ظاهرين."
+    "answer_hassaniya": "اكتب سؤال قصير بالكلمات المهمة، كيف «وقت التسجيل». ولا اختار واحد من الأسئلة اللي ظاهرين.",
+    "answer_en": "Write a short question with the important words, for example “registration times”. You can also choose one of the frequently asked questions."
   },
   {
     "id": 9,
@@ -99,10 +115,12 @@
     "question": "C'est quoi une IA frugale ?",
     "question_ar": "ما هو الذكاء الاصطناعي المقتصد؟",
     "question_hassaniya": "شنهو الذكاء الاصطناعي المقتصد؟",
+    "question_en": "What is a frugal AI?",
     "keywords": ["ia", "intelligence", "artificielle", "frugale", "frugal", "sobre", "sobriete", "leger", "ذكاء", "اصطناعي", "مقتصد", "خفيف", "الذكاء", "ia frugale"],
-    "answer_fr": "Une IA frugale rend un service utile avec très peu de ressources : peu de mémoire, peu d'énergie et peu ou pas de réseau. Ici, pas de gros modèle : une recherche locale rapide dans une base de connaissances.",
-    "answer_ar": "الذكاء الاصطناعي المقتصد يقدم خدمة مفيدة بموارد قليلة جداً: ذاكرة وطاقة قليلة وشبكة قليلة أو منعدمة. هنا لا يوجد نموذج ضخم، بل بحث محلي سريع في قاعدة معارف.",
-    "answer_hassaniya": "الذكاء الاصطناعي المقتصد يعطي خدمة نافعة بشوية من الموارد: ذاكرة شوية وطاقة شوية وانترنت شوية ولا ماهو كاين. هون ما كان نموذج كبير، يغير بحث سريع فالمعلومات اللي فالتلفون."
+    "answer_fr": "Une IA frugale rend un service utile avec très peu de ressources : peu de calcul, de mémoire et de réseau. Ici, une recherche locale très rapide choisit les bons documents ; le grand modèle n'est appelé qu'en ligne, et seulement pour les vraies questions sur l'université.",
+    "answer_ar": "الذكاء الاصطناعي المقتصد يقدّم خدمة مفيدة بموارد قليلة جداً: حساب وذاكرة وشبكة أقل. هنا يختار بحث محلي سريع الوثائق المناسبة، ولا يُستدعى النموذج الكبير إلا عند الاتصال وللأسئلة الحقيقية عن الجامعة فقط.",
+    "answer_hassaniya": "الذكاء الاصطناعي المقتصد يعطي خدمة نافعة بموارد قليلة: حساب وذاكرة وانترنت قليلين. هون بحث محلي سريع يختار الوثائق، والنموذج الكبير ما ينطلب غير إلى كنت متصل وللأسئلة اللي على الجامعة.",
+    "answer_en": "Frugal AI delivers a useful service with very few resources: little computing, memory and network. Here, a very fast local search picks the right documents; the large model is only called online, and only for real questions about the university."
   },
   {
     "id": 10,
@@ -110,10 +128,12 @@
     "question": "Pourquoi l'application est-elle si légère ?",
     "question_ar": "لماذا التطبيق خفيف جداً؟",
     "question_hassaniya": "اعلاش التطبيق خفيف؟",
+    "question_en": "Why is the application so lightweight?",
     "keywords": ["leger", "legere", "taille", "poids", "rapide", "memoire", "batterie", "performance", "خفيف", "حجم", "سريع", "ذاكرة", "بطارية", "اعلاش", "ميغا"],
-    "answer_fr": "L'application ne charge ni images lourdes ni modèle d'IA. Elle répond en quelques millisecondes et fonctionne sur un téléphone d'entrée de gamme.",
-    "answer_ar": "التطبيق لا يحمّل صوراً ثقيلة ولا نموذج ذكاء اصطناعي. يجيب في أجزاء من الثانية ويعمل على الهواتف البسيطة.",
-    "answer_hassaniya": "التطبيق ما فيه تصاور ثقال ولا نموذج كبير. يجاوب فرمشة عين ويخدم حتى فالتلفون البسيط."
+    "answer_fr": "Pas d'images lourdes, pas de police téléchargée, pas de modèle d'IA dans le téléphone : le moteur hors ligne et les documents pèsent quelques dizaines de Ko, et une réponse locale prend quelques millisecondes.",
+    "answer_ar": "لا صور ثقيلة ولا خطوط تُنزَّل ولا نموذج ذكاء اصطناعي داخل الهاتف: محرك العمل دون اتصال والوثائق بضع عشرات من الكيلوبايت، والإجابة المحلية تستغرق بضع أجزاء من الثانية.",
+    "answer_hassaniya": "ما فيه تصاور ثقيلين ولا خطوط ولا نموذج ذكاء اصطناعي فالتلفون: المحرك والوثائق بضع عشرات من الكيلوبايت، والجواب المحلي ياخذ أجزاء من الثانية.",
+    "answer_en": "No heavy images, no downloaded fonts, no AI model on the phone: the offline engine and documents weigh a few tens of KB, and a local answer takes a few milliseconds."
   },
   {
     "id": 11,
@@ -121,10 +141,12 @@
     "question": "Comment l'assistant trouve-t-il les réponses ?",
     "question_ar": "كيف يجد المساعد الإجابات؟",
     "question_hassaniya": "كيفاش المساعد يلگى الأجوبة؟",
+    "question_en": "How does the assistant find the answers?",
     "keywords": ["trouve", "recherche", "chercher", "algorithme", "mots-cles", "comprend", "fonctionnement", "repond", "بحث", "يجد", "يلقى", "كلمات", "خوارزمية", "يفهم", "يجاوب"],
-    "answer_fr": "Je compare les mots de votre question aux mots-clés de chaque réponse, en tolérant les fautes de frappe et les accents. La réponse avec le meilleur score est affichée, avec sa source.",
-    "answer_ar": "أقارن كلمات سؤالك بالكلمات المفتاحية لكل إجابة، مع التسامح في الأخطاء الإملائية. تُعرض الإجابة ذات أعلى نقاط مع مصدرها.",
-    "answer_hassaniya": "نقارن كلمات سؤالك مع الكلمات المفتاحية متاع كل جواب، حتى إلى كان فيه غلط فالكتيبة. الجواب اللي عندو أكثر نقاط هو اللي يظهر مع مصدرو."
+    "answer_fr": "Un moteur de recherche (BM25, tolérant aux fautes) choisit les passages sur l'université les plus proches de votre question. En ligne, DeepSeek rédige une réponse courte à partir de ces passages seulement ; hors ligne, l'assistant affiche les phrases les plus pertinentes. Les sources sont indiquées sous chaque réponse.",
+    "answer_ar": "يختار محرك بحث (BM25، يتحمّل الأخطاء الإملائية) أقرب المقاطع عن الجامعة إلى سؤالك. عند الاتصال يكتب DeepSeek إجابة قصيرة من هذه المقاطع فقط، ودون اتصال يعرض المساعد أنسب الجمل. وتُذكر المصادر تحت كل إجابة.",
+    "answer_hassaniya": "محرك بحث (BM25، يسامح فالأغلاط) يختار أقرب المقاطع عن الجامعة لسؤالك. إلى كنت متصل DeepSeek يكتب جواب قصير من هاذ المقاطع بس، وبلا انترنت المساعد يعرض أحسن الجمل. والمصادر مكتوبين تحت كل جواب.",
+    "answer_en": "A search engine (BM25, typo-tolerant) picks the passages about the university closest to your question. Online, DeepSeek writes a short answer from those passages only; offline, the assistant shows the most relevant sentences. Sources are shown under each answer."
   },
   {
     "id": 12,
@@ -132,10 +154,12 @@
     "question": "Merci !",
     "question_ar": "شكراً!",
     "question_hassaniya": "يكثر خيرك!",
+    "question_en": "Thank you.",
     "keywords": ["merci", "mrc", "remercie", "super", "genial", "parfait", "شكرا", "شكراً", "يكثر خيرك", "خيرك", "مشكور", "بارك", "وخيرت", "thanks"],
     "answer_fr": "Avec plaisir. N'hésitez pas si vous avez une autre question.",
     "answer_ar": "بكل سرور. لا تتردد إذا كان لديك سؤال آخر.",
-    "answer_hassaniya": "مرحبا بيك. إلى عندك سؤال آخر سولني."
+    "answer_hassaniya": "مرحبا بيك. إلى عندك سؤال آخر سولني.",
+    "answer_en": "You're welcome. Don't hesitate if you have another question."
   },
   {
     "id": 13,
@@ -143,9 +167,11 @@
     "question": "Au revoir",
     "question_ar": "مع السلامة",
     "question_hassaniya": "بالسلامة",
+    "question_en": "Goodbye.",
     "keywords": ["revoir", "bye", "ciao", "a plus", "bonne nuit", "adieu", "مع السلامة", "السلامة", "وداعا", "بالسلامة", "تصبح", "الى اللقاء"],
-    "answer_fr": "Au revoir. Je reste disponible, même hors ligne.",
-    "answer_ar": "مع السلامة. أنا متاح دائماً، حتى بدون إنترنت.",
-    "answer_hassaniya": "بالسلامة. آن هون ديما، حتى بلا انترنت."
+    "answer_fr": "Au revoir et bonne réussite ! Je reste disponible, même hors ligne.",
+    "answer_ar": "مع السلامة وبالتوفيق! أبقى متاحاً حتى دون اتصال.",
+    "answer_hassaniya": "مع السلامة، الله يوفقك! نبگى هون حتى بلا انترنت.",
+    "answer_en": "Goodbye and good luck! I stay available, even offline."
   }
 ]

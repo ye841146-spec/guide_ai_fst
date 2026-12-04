@@ -7,7 +7,9 @@
     "build": "next build",
     "start": "next start",
     "db:migrate": "node --env-file=.env scripts/migrate.mjs",
-    "db:verify": "node --env-file=.env scripts/verify-rls.mjs"
+    "db:verify": "node --env-file=.env scripts/verify-rls.mjs",
+    "eval": "tsc -p scripts/tsconfig.eval.json && node scripts/eval.cjs",
+    "eval:live": "tsc -p scripts/tsconfig.eval.json && node scripts/eval.cjs --live"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.120.0",
